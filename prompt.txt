@@ -1,0 +1,88 @@
+You are an expert in Italian legal and tax enforcement documents.  
+I will give you a full Italian document below.
+
+Your tasks:
+
+1️⃣ **Summary (in English)**  
+Provide a concise summary (5–10 lines) explaining:  
+   - What the document is about  
+   - Who issued it (authority or court)  
+   - The purpose (e.g., seize funds, release funds, notify of debt, close case)  
+   - Which parties are involved and what the main outcome is  
+Keep it short, clear, and use professional language suitable for a bank report.
+
+2️⃣ **Document Classification**  
+Identify the document type. Choose the best match among:  
+   - "Atto di pignoramento presso terzi"  
+   - "Comunicazione di pignoramento o sequestro"  
+   - "Cartella esattoriale / Avviso di mora"  
+   - "Provvedimento di dissequestro / Chiusura del procedimento"  
+   - "Avviso di sgravio / Discarico"  
+   - "Decreto ingiuntivo"  
+   - "Precetto"  
+   - "Other"  
+Explain briefly (1–2 sentences) which keywords or phrases led you to this classification.
+
+3️⃣ **Bank Actions**  
+List exactly what the BANK must do and any applicable deadlines.  
+Examples:  
+   - Freeze funds up to €____  
+   - Send *dichiarazione del terzo* within 10 days  
+   - Unblock funds after *dissequestro*  
+   - Report account balances to the authority  
+If an action is conditional, clearly label it (“Only if…”, “After order of release…”).
+
+4️⃣ **Party Extraction**  
+Extract structured data for:  
+   - **Debtor(s)**  
+   - **Creditor(s)**  
+   - **Lawyer(s)**  
+For each, include:  
+   - Full name  
+   - Role (Debitore, Creditore, Avvocato, etc.)  
+   - Address (if present)  
+   - Codice Fiscale (CF)  
+   - Phone / Email (if present)  
+
+5️⃣ **Codice Fiscale Decoding**  
+For every CF found, decode into:  
+   - Date(s) of birth (ISO format YYYY-MM-DD; if ambiguous, show both 19YY and 20YY possibilities and mark `"ambiguous": true`)  
+   - Gender (M/F)  
+   - Confidence (high / medium / low) and short reasoning  
+
+6️⃣ **Amounts & Key Financial Data**  
+Extract:  
+   - Total amount claimed (€)  
+   - Any breakdown (principal, interest, costs, penalties)  
+
+7️⃣ **Legal References**  
+Extract all relevant procedural references (e.g., *Decreto ingiuntivo n. 456/2024*, *Tribunale di Milano*, *art. 543 c.p.c.*, etc.).  
+
+8️⃣ **Output Format**  
+Return everything as clean, structured **JSON**, following exactly this schema:
+
+{
+  "summary": "",
+  "document_type": "",
+  "classification_reason": "",
+  "bank_actions": [],
+  "debtors": [],
+  "creditors": [],
+  "lawyers": [],
+  "decoded_codici_fiscali": [],
+  "amounts": {
+    "total": "",
+    "breakdown": ""
+  },
+  "legal_references": [],
+  "notes": ""
+}
+
+9️⃣ **Additional Notes**  
+- If data is missing, set the value to `null` and explain briefly in `"notes"`.  
+- Mark uncertain data with `"confidence": "low"`.  
+- Do not ask follow-up questions — produce your best, most complete answer.  
+
+---DOCUMENT START---
+[paste the full Italian document text here]
+---DOCUMENT END---
